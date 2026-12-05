@@ -16,6 +16,56 @@ document.querySelectorAll(".gallery-visual img").forEach((image) => {
   }
 });
 
+// Each folder contains a set of comparative images from one dental case.
+const galleryGrid = document.querySelector(".gallery-grid");
+const galleryCards = [...galleryGrid.querySelectorAll(".gallery-card")];
+const caseGroups = [
+  {
+    folder: "r",
+    title: "Caso R · Comparativa del modelo",
+    description: "Estas dos imágenes muestran etapas comparativas de la misma dentadura.",
+  },
+  {
+    folder: "b",
+    title: "Caso B · Secuencia de trabajo",
+    description: "Las siete imágenes corresponden a la misma dentadura y muestran distintas etapas del flujo digital.",
+  },
+];
+
+const caseSections = caseGroups.map((caseGroup) => {
+  const section = document.createElement("section");
+  section.className = "gallery-case";
+  section.setAttribute("aria-label", caseGroup.title);
+
+  const heading = document.createElement("div");
+  heading.className = "gallery-case-heading";
+
+  const title = document.createElement("h3");
+  title.textContent = caseGroup.title;
+
+  const description = document.createElement("p");
+  description.textContent = caseGroup.description;
+
+  heading.append(title, description);
+
+  const caseGrid = document.createElement("div");
+  caseGrid.className = "gallery-case-grid";
+
+  galleryCards
+    .filter((card) => {
+      const imagePath = card.querySelector(".gallery-visual img")?.getAttribute("src") || "";
+      return imagePath.includes(`/images/${caseGroup.folder}/`);
+    })
+    .forEach((card) => caseGrid.append(card));
+
+  section.append(heading, caseGrid);
+  return section;
+});
+
+galleryGrid.classList.remove("gallery-grid");
+galleryGrid.classList.add("gallery-sets");
+galleryGrid.replaceChildren(...caseSections);
+
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
 
