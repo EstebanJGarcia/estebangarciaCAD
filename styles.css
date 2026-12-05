@@ -1174,3 +1174,20 @@ button {
     animation-iteration-count: 1 !important;
   }
 }
+.gallery-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gallery-visual img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 620px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
