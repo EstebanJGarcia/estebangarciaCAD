@@ -22,13 +22,13 @@ const galleryCards = [...galleryGrid.querySelectorAll(".gallery-card")];
 const caseGroups = [
   {
     folder: "r",
-    title: "Caso R · Comparativa del modelo",
-    description: "Estas dos imágenes muestran etapas comparativas de la misma dentadura.",
+    title: "Caso Retenedor · Comparativa del modelo",
+    description: "Las siete imágenes corresponden a la misma dentadura y muestran eliminación virtual de retenedor lingual.",
   },
   {
     folder: "b",
-    title: "Caso B · Secuencia de trabajo",
-    description: "Las siete imágenes corresponden a la misma dentadura y muestran distintas etapas del flujo digital.",
+    title: "Caso B · Rem",
+    description: "Las siete imágenes corresponden a la misma dentadura y muestran eliminación virtual de brackets.",
   },
 ];
 
