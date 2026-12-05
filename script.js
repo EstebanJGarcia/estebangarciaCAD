@@ -8,6 +8,14 @@ const dialogClose = document.querySelector(".dialog-close");
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 
+// GitHub Pages serves paths case-sensitively; the uploaded files use .JPG.
+document.querySelectorAll(".gallery-visual img").forEach((image) => {
+  const imagePath = image.getAttribute("src");
+  if (imagePath && imagePath.toLowerCase().endsWith(".jpg")) {
+    image.src = imagePath.replace(/\.jpg$/i, ".JPG");
+  }
+});
+
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
 
