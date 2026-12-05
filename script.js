@@ -23,7 +23,7 @@ const caseGroups = [
   {
     folder: "r",
     title: "Caso Retenedor · Comparativa del modelo",
-    description: "Las siete imágenes corresponden a la misma dentadura y muestran eliminación virtual de retenedor lingual.",
+    description: "Las dos imágenes corresponden a la misma dentadura y muestran eliminación virtual de retenedor lingual.",
   },
   {
     folder: "b",
